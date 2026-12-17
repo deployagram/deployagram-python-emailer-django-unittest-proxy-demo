@@ -1,2 +1,4 @@
 Django==5.2.*
 requests==2.32.*
+# Deployagram packages, published on PyPI
+deployagram-unittest==0.1.0

@@ -66,3 +66,14 @@ python3 -m venv .venv
 ## License Files
 
 You will need to obtain a license to be able to use Deployagram. This can be done through the deployagram.com site.
+
+## Deployagram
+
+The tests are instrumented with Deployagram. Each test class that inherits from `EmailerTestCase` routes its requests through
+the Deployagram HTTP Proxy, which forwards them to the Emailer on port 8080 and records the traffic in the Collector.
+
+To run the tests with Deployagram, copy the `.env` and `.deployagram` files into this folder. Neither is checked in.
+Then run `python -m unittest`. The `deployagram-unittest` package finds or starts the Collector and Proxy, and stops the
+ones it started.
+
+The `deployagram-unittest` package (and the packages it needs) is pinned in `requirements.txt`, so `pip install -r requirements.txt` installs it from PyPI.
